@@ -261,7 +261,7 @@ cp blog/_template/index.html blog/nuevo-articulo/
 Arquitecto Técnico COAAT Almería 1.440
 
 - 📱 Teléfono: 667 451 538
-- 📧 Email: info@certialmeria.es
+- 📧 Email: certificados@certialmeria.es
 - 🌐 Web: [www.certialmeria.es](https://www.certialmeria.es)
 - 📍 Almería, Andalucía, España
 

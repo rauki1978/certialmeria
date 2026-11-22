@@ -16,6 +16,7 @@
 | Teléfono | 667 45 15 38 | `tel:+34667451538`, 7 enlaces sólo en portada |
 | WhatsApp | +34 667 451 538 | `wa.me/34667451538` |
 | Email operativo | atltecnicosalmeria@gmail.com | destino de Web3Forms |
+| Email público | certificados@certialmeria.es | reenvía al Gmail (inventario del 18-11); ver D28 |
 | Dominio principal | www.certialmeria.es | canonical, sitemap |
 | Segundo dominio | certificadoenergeticoalmeria.com | ver §5 |
 | Código postal en schema | 04001 | JSON-LD de `index.html` |

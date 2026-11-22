@@ -349,6 +349,15 @@ El criterio de fondo es el que ya estaba escrito en `js/lead-form.js`: **vale m�
 
 ---
 
+## 2026-11-22 · D28 · Correo público: certificados@certialmeria.es
+
+**Decisión (Raúl: «cambiar a certificados»).** El correo que publica la web pasa de `info@certialmeria.es` a `certificados@certialmeria.es` en las 75 páginas que lo llevaban (enlace `mailto:`, texto visible y `email` del JSON-LD), además de `README.md` y `llms.txt`.
+**Motivo.** `info@certialmeria.es` no existía el 18-11 (ni buzón ni reenvío) y en Gmail no consta ningún correo recibido en esa dirección: lo que se mandaba ahí se perdía. `certificados@` sí existe y reenvía al Gmail.
+**Alternativas descartadas.** Crear el reenvío de `info@` en Cloudflare Email Routing: Raúl prefiere usar la dirección que ya funciona.
+**Cómo se revisará.** Enviar un correo de prueba a `certificados@certialmeria.es` y ver que llega al Gmail. No se tocan `pruebas index/` ni `docs/historico/`.
+
+---
+
 ## Plantilla para las próximas entradas
 
     ## AAAA-MM-DD · Dn · Título breve
