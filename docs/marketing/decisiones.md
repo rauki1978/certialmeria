@@ -349,6 +349,24 @@ El criterio de fondo es el que ya estaba escrito en `js/lead-form.js`: **vale m�
 
 ---
 
+## 2026-11-26 · D28 · La reserva de la portada ya cuenta como conversión, y se mide cada paso
+
+**Decisión (Raúl: «tiene que ser la mejor configuración para análisis», «que lleguen a la app con todos los datos del formulario»).**
+- `mostrarGracias()` de la portada manda `generate_lead` (etiqueta `reserva_app` o `reserva_solo_correo`) y la conversión de Google Ads «CA - Formulario enviado», igual que `/js/lead-form.js`. Solo mandaba el `Lead` de Meta.
+- `/js/medicion.js` (`?v=3` en la portada) añade `formulario_paso` con `paso: 2` o `3` la primera vez que se llega a cada paso del asistente.
+- La reserva lleva a la aplicación, al final de las observaciones, la línea «Origen web: …» con la página y el `gclid`/UTM. Antes el origen solo viajaba con el interesado del paso 1 y en el correo de respaldo.
+- El formulario **no se acorta**: se simplificó el 17-11 (D27) y lo que queda es lo que exige `/api/reservas`.
+
+**Motivo.** Revisión de la campaña de Ads del 26-11 (30 días): 232,65 €, 163 clics y 5 conversiones, las 5 clics de WhatsApp; formulario, 0. Los grupos «3 Genérico» y «9 Amplia» aterrizan en la portada y suman el 80 % del gasto (185,64 €), y la portada no avisaba a Google al reservar. Comprobado en el navegador: `clic_telefono` y `clic_whatsapp` sí salen hacia GA4 y Ads. Sin `generate_lead` en la portada tampoco se podía hacer la comparación con `formulario_inicio` que pedía D27.
+
+**Alternativas descartadas.** *Acortar ya el formulario:* sin datos de en qué paso se abandona sería cambiar a ciegas, y los campos obligatorios los fija la aplicación. *Destacar más el botón de aceptar cookies:* ya es el destacado; ir más lejos choca con el criterio de la AEPD de que rechazar sea igual de fácil. *Mandar `pagina` como campo propio a `/api/reservas`:* la aplicación descarta las claves que no conoce; dentro de las observaciones entra hoy sin tocarla.
+
+**Pendiente, fuera de este repositorio.** En Google Ads, `clic_whatsapp` y `clic_telefono` figuran como conversión **principal**, en contra de D3. Con la reserva ya medida, toca decidir si vuelven a secundarias.
+
+**Cómo se revisará.** El 2026-12-10, junto con D27: en GA4, `formulario_inicio` → `formulario_paso` 2 → 3 → `generate_lead` en la portada; en Ads, que «CA - Formulario enviado» y «generate_lead» sumen. Si el abandono se concentra en un paso, ese es el que se acorta.
+
+---
+
 ## Plantilla para las próximas entradas
 
     ## AAAA-MM-DD · Dn · Título breve

@@ -4026,7 +4026,12 @@ function datosParaLaApp(d) {
         tipo_inmueble: d.tipoInmueble || undefined,
         metros: d.metros || undefined,
         anio: d.anioConstruccion || undefined,
-        observaciones: d.observaciones || undefined,
+        // Con las observaciones viaja de qué página y de qué anuncio llegó
+        // (gclid, UTM): así el origen queda en las notas del expediente aunque
+        // el interesado del paso 1 no se hubiera guardado (D28). Tope de 2.000
+        // caracteres: es el máximo que acepta la aplicación.
+        observaciones: [(d.observaciones || '').slice(0, 1600), 'Origen web: ' + d.origenUrl]
+            .filter(Boolean).join('\n').slice(0, 2000),
         // La visita queda reservada con día y hora concretos: martes o jueves
         // por la tarde. La aplicación es la que confirma el hueco y avisa.
         fecha_visita: d.fechaVisita || undefined,
@@ -4057,6 +4062,19 @@ function enviarALaApp(d) {
 /** Sustituye el formulario por el "gracias", con su referencia y su enlace. */
 function mostrarGracias(j) {
     const form = document.getElementById('wizard-form');
+    // Google: la reserva enviada es la conversión principal, igual que en
+    // /js/lead-form.js. Hasta el 2026-11-26 la portada no la mandaba (D28).
+    if (typeof window.gtag === 'function') {
+        window.gtag('event', 'generate_lead', {
+            event_category: 'embudo',
+            event_label: j ? 'reserva_app' : 'reserva_solo_correo',
+            pagina: location.pathname
+        });
+        // Conversión de Google Ads «CA - Formulario enviado».
+        window.gtag('event', 'conversion', {
+            send_to: 'AW-11552890951/F8jvCIz7ookdEMfA7IQr'
+        });
+    }
     // Meta: solicitud enviada = «Lead». fbq solo existe con la publicidad aceptada.
     if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
     const enlace = j && j.seguimiento
@@ -4240,6 +4258,6 @@ updateStepIndicators();
 </script>
 
 <script defer src="/js/consentimiento.js?v=4"></script>
-<script defer src="/js/medicion.js?v=2"></script>
+<script defer src="/js/medicion.js?v=3"></script>
 <script defer src="/js/reserva-visita.js?v=1"></script>
 </body></html>
