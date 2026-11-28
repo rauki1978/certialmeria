@@ -369,6 +369,28 @@ El criterio de fondo es el que ya estaba escrito en `js/lead-form.js`: **vale m�
 
 ---
 
+## 2026-11-28 · D29 · La portada deja un contacto, no una reserva
+
+**Decisión (Raúl: «deja en interesados como ahora, pero con los datos para poder contactar y también para pasarlos a expedientes con un botón»).**
+- El asistente de 3 pasos de la portada pasa a un formulario de **una pantalla**: nombre, teléfono, municipio y tipo de inmueble, más la casilla de privacidad. Fuera email, dirección, metros, observaciones, «cómo nos has conocido», día y hora de visita y la aceptación del encargo.
+- Ya no llama a `/api/reservas`, que creaba el expediente, la carpeta de Drive y la visita en la agenda. Manda a `/api/interesados` con `origen: 'asistente'`, igual que `lead-form.js`, y la copia por Web3Forms. En la aplicación queda en Interesados, «Por llamar»: Raúl llama, pide lo que falta y lo pasa a expediente con el botón de esa pantalla.
+- Pantalla de gracias: «Te llamo yo el mismo día», botón de WhatsApp y, opcional, qué tarde viene mejor (martes o jueves) y un comentario. Ese segundo envío lleva el mismo teléfono y la aplicación lo junta con el primero.
+- El JS sale de `index.html` a `/js/portada-form.js`. Ya no se carga `/js/reserva-visita.js`.
+- `lead-form.js` pierde el enlace «Reserva la visita ahora» (`?v=8` en las 76 páginas que lo cargan).
+- Deja sin efecto D11 (el formulario vende la reserva del hueco) y lo que quedaba de D12 y D17. Los metros no se piden: el precio es fijo y la superficie sale del Catastro o de la visita.
+
+**Motivo.** Raúl no quiere que nada entre en producción hasta haber hablado con el cliente: una reserva de la web gastaba código de expediente, carpeta y hueco de agenda antes de la primera llamada. En un servicio de 90,75 € lo que vende es que llame él el mismo día, y cada campo de más son contactos que se pierden en el móvil. Ads, 30 días hasta el 26-11 (D28): 163 clics y 5 conversiones, las 5 por WhatsApp.
+
+**Alternativas descartadas.** *Mantener la reserva de día y hora como opción:* obliga a seguir creando el expediente o a guardar un hueco sin confirmar; se queda como preferencia después de enviar. *Pedir los metros por tramos en el primer paso:* ni cambian el precio ni filtran. *Guardar el teléfono antes de pulsar el botón (el rescate de abandonos de antes):* con una sola pantalla no hay paso intermedio en el que avisarlo.
+
+**Lo que se pierde.** El hueco de visita ya no queda cogido desde la web ni sale el aviso `visita_programada`. La aceptación del encargo y del precio ya no se firma en la web; **queda por decidir cómo se recoge al dar de alta el expediente**. La comparación por pasos prevista para el 2026-12-10 (D27 y D28) ya no aplica: no hay pasos y `formulario_paso` deja de enviarse.
+
+**Pendiente.** Raúl prueba el envío real en su navegador antes de publicar: Turnstile y Web3Forms no se pueden probar desde un servidor. El texto «Te llamo yo el mismo día» sale del dato de `negocio.md` de la agencia («siempre llama él al cliente el mismo día»); si de noche o en festivo no es así, se matiza.
+
+**Cómo se revisará.** El 2026-12-28: en GA4, `formulario_inicio` → `generate_lead` (etiqueta `contacto_app`) en la portada; en la aplicación, cuántos interesados de origen «asistente» acaban convertidos y cuántos descartados.
+
+---
+
 ## Plantilla para las próximas entradas
 
     ## AAAA-MM-DD · Dn · Título breve
