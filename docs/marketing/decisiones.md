@@ -3,6 +3,8 @@
 > Una entrada por decisión. Se anota **el motivo**, no sólo el resultado, para que en seis meses se sepa por qué se hizo así y se pueda revisar si el motivo cambia.
 >
 > Formato: fecha · decisión · motivo · alternativas descartadas · cómo se revisará.
+>
+> **Ojo con los números (2026-11-28).** Esta lista y la de la bóveda de la agencia (`AGENCIA MARKETING/01-CERTIALMERIA/decisiones.md`) son iguales hasta D9 y **distintas desde D10**: el mismo número es otra decisión en cada una. Aquí van las de la web; allí, las de negocio, ficha, Ads y Meta. Al citar una decisión posterior a D9, decir de cuál: «D12 de la web» o «D12 de la agencia».
 
 ---
 

@@ -10,7 +10,9 @@
 
 ## Antes de tocar nada, leer esto
 
-La documentación de negocio y marketing vive en `docs/marketing/`:
+La documentación de negocio y marketing está en dos sitios, y cada nota en uno solo (desde el 2026-11-28).
+
+**En la bóveda de la agencia**, `G:\Mi unidad\AGENCIA MARKETING\01-CERTIALMERIA\` (en GitHub: repo privado `rauki1978/cerebros`, carpeta `AGENCIA MARKETING/01-CERTIALMERIA/`):
 
 | Archivo | Para qué |
 |---|---|
@@ -19,8 +21,15 @@ La documentación de negocio y marketing vive en `docs/marketing/`:
 | `medicion.md` | Embudo de visita → consulta → cliente → venta |
 | `backlog.md` | Tareas priorizadas con criterio de finalización |
 | `plan-90-dias.md` | Fases y entregables |
-| `decisiones.md` | Decisiones tomadas **y su motivo**. Añadir una entrada al decidir algo relevante |
+
+**En este repositorio**, `docs/marketing/`:
+
+| Archivo | Para qué |
+|---|---|
+| `decisiones.md` | Decisiones **de la web** y su motivo. Añadir una entrada al decidir algo relevante. ⚠️ Desde D10 sus números no son los de `decisiones.md` de la agencia |
 | `integracion-app.md` | Contrato con `cee.certialmeria.es`: qué manda la web y qué falta en la aplicación |
+
+No volver a copiar aquí las notas de la agencia: las dos copias se separaron y hubo que juntarlas a mano.
 
 ---
 
@@ -50,7 +59,7 @@ La documentación de negocio y marketing vive en `docs/marketing/`:
 ## Reglas que no se rompen
 
 ### Datos y honestidad
-1. **No inventar cifras.** Ni reseñas, ni número de clientes, ni años de experiencia, ni precios, ni ventajas. Si el dato no está en `negocio.md` §1-5, no se publica.
+1. **No inventar cifras.** Ni reseñas, ni número de clientes, ni años de experiencia, ni precios, ni ventajas. Si el dato no está en `negocio.md` §1-5 (bóveda de la agencia), no se publica.
 2. **El precio es 75 € + IVA = 90,75 €** (ver D10). Donde se anuncie el precio, el «+ IVA» puede ir pequeño pero **el total tiene que estar a la vista**: lo exige el art. 20 del RDL 1/2007. No volver a escribir «IVA incluido» ni «todo incluido»; lo que va incluido es **la tasa y el registro en la Junta de Andalucía**.
 3. **Un clic no es una consulta, y una consulta no es una venta.** Ver D3 en `decisiones.md`.
 
@@ -134,7 +143,7 @@ Contar páginas sin `<h1>`:
 for f in $(find . -name index.html -not -path "./node_modules/*" -not -path "./pruebas index/*"); do [ $(grep -c "<h1" "$f") -eq 0 ] && echo "$f"; done
 ```
 
-Medir solapamiento entre páginas de municipio: ver el método de 7-gramas en `auditoria-inicial.md` (H9).
+Medir solapamiento entre páginas de municipio: ver el método de 7-gramas en `auditoria-inicial.md` (H9), en la bóveda de la agencia.
 
 ---
 
@@ -164,4 +173,4 @@ Medir solapamiento entre páginas de municipio: ver el método de 7-gramas en `a
 
 `docs/` no debe ser accesible desde fuera. Cloudflare Pages sirve todo el repositorio, así que `_redirects` manda `/docs/*`, `/CLAUDE.md`, `/AGENTS.md` y `/README.md` a la portada. **Si se añade documentación nueva fuera de `docs/`, hay que añadirle su regla.** robots.txt no vale para esto: pide que no se indexe, no impide entrar.
 
-El material histórico (auditorías previas contradictorias, scripts de un solo uso, copias de seguridad) está en `docs/historico/`. **`docs/marketing/` es la única fuente vigente**; varias afirmaciones del histórico quedaron desmentidas por la auditoría.
+El material histórico (auditorías previas contradictorias, scripts de un solo uso, copias de seguridad) está en `docs/historico/`. **Lo vigente es `docs/marketing/` y la carpeta de CertiAlmería en la bóveda de la agencia**; varias afirmaciones del histórico quedaron desmentidas por la auditoría.
