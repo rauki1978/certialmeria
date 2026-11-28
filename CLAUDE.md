@@ -34,12 +34,12 @@ La documentación de negocio y marketing vive en `docs/marketing/`:
 - Archivos UTF-8 con final de línea LF.
 
 ### Formularios y datos
-- Portada: formulario asistido con id **`#wizard-form`**, 3 pasos (`totalSteps = 3`). El JS busca ese id exacto.
+- Portada: formulario de contacto de **una pantalla** con id **`#wizard-form`** (el JS y la medición buscan ese id exacto). Su lógica está en **`/js/portada-form.js`**; en `index.html` no hay JS del formulario.
 - Las otras 155 páginas: formulario compartido inyectado por **`/js/lead-form.js`**.
 - Los interesados van a **dos destinos a la vez**: la app propia (`cee.certialmeria.es/api/interesados`) **y** copia por email vía Web3Forms. Basta que una funcione. Antispam: Cloudflare Turnstile.
 - **Esto funciona bien. No simplificarlo a un solo destino.**
-- El asistente reserva **día y hora de visita**: sólo **martes y jueves por la tarde**, con 24 h de margen. Lo pinta `/js/reserva-visita.js`, que consulta los huecos ocupados en la app y, si no contesta, ofrece todos. Las horas están en **dos sitios que hay que cambiar juntos**: el array `HORAS` de ese JS y el `<select id="hora-visita">` de `index.html`.
-- Desde el 2026-11-17 (D27) el asistente pide solo nombre, teléfono, email, municipio, dirección y tipo de inmueble: es lo que exige `cee.certialmeria.es/api/reservas`. El DNI y la referencia catastral los pide Raúl después. El JS lee los campos con `valorCampo(id)`, que tolera que un campo no exista.
+- Desde el 2026-11-28 (D29) la portada **no reserva ni crea expediente**: pide nombre, teléfono, municipio y tipo de inmueble y los manda a `/api/interesados` con `origen: 'asistente'`. Raúl llama, pide lo demás y lo pasa a expediente desde la aplicación. Después de enviar se ofrece, opcional, qué tarde viene mejor (martes o jueves) y un comentario.
+- `/js/reserva-visita.js` ya no se carga en ninguna página; se conserva por si vuelve la reserva de hueco.
 - Lo que falta está en la aplicación, no aquí: ver `docs/marketing/integracion-app.md`.
 
 ### Segundo dominio

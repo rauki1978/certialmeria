@@ -5,7 +5,32 @@
 
 ---
 
-## Lo que la web ya manda
+## Cambio del 2026-11-28 (D29): la portada manda interesados, no reservas
+
+Desde D29 el formulario de la portada (`#wizard-form`, lógica en `/js/portada-form.js`) envía a `POST /api/interesados`, igual que `lead-form.js`:
+
+    {
+      "nombre": "Nombre",
+      "telefono": "600112233",
+      "municipio": "Almería",
+      "tipo_inmueble": "piso",             // piso | casa | local | oficina
+      "pagina": "/?gclid=...&utm_source=...",
+      "origen": "asistente",
+      "empresa": "",                       // campo trampa antispam
+      "turnstile_token": "..."             // vacío si el reto no se resolvió: entra sin verificar
+    }
+
+Si el cliente rellena lo opcional de después (qué tarde le viene mejor y un comentario), sale un **segundo** envío con el mismo teléfono y el texto en `mensaje`, sin testigo antispam. La aplicación lo junta con el primero (mismo teléfono, menos de 12 h, estado `nueva`).
+
+En la aplicación el contacto queda en `/admin/interesados`, «Por llamar». El botón «Pasar a expediente» abre el alta con sus datos puestos y, al guardar, lo marca `convertida` y lo enlaza al expediente.
+
+**Lo de abajo describe el circuito de reserva anterior** (`/api/reservas`, huecos, DNI). La aplicación lo conserva —lo usa la reserva por WhatsApp—, pero la web ya no lo llama.
+
+**Pendiente en la aplicación:** cómo se recoge la aceptación del encargo y del precio al dar de alta el expediente, ahora que no se firma en la web.
+
+---
+
+## Lo que la web mandaba hasta el 2026-11-28
 
 El asistente de la portada (`#wizard-form`) envía a `POST /api/reservas` este objeto. Los campos nuevos van marcados:
 

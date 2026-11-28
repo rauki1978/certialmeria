@@ -111,9 +111,6 @@
             '<div class="cae-turnstile" id="cae-turnstile"></div>' +
             '<button type="submit" class="cae-submit" id="cae-submit">Enviar solicitud</button>' +
             '<p class="cae-note">O ll&aacute;manos directamente al <strong>667 45 15 38</strong></p>' +
-            // El siguiente escalón para quien ya lo tiene decidido: no todo el
-            // mundo quiere esperar una llamada.
-            '<p class="cae-reserva">&iquest;Lo tienes claro? <a href="/#wizard-form">Reserva la visita ahora</a> &middot; 75 &euro;, sin pagar nada por adelantado.</p>' +
           '</form>' +
         '</div>' +
       '</div>';
