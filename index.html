@@ -20,6 +20,7 @@
 <link rel="canonical" href="https://www.certialmeria.es/">
 <!-- Preload critical images -->
 <link rel="preload" as="image" type="image/webp" href="/images/raul-retrato-880.webp" imagesrcset="/images/raul-retrato-520.webp 520w, /images/raul-retrato-880.webp 880w" imagesizes="(max-width: 900px) 92vw, 40vw" media="(min-width: 901px)">
+<link rel="preload" as="image" type="image/webp" href="/images/hero-movil.webp" media="(max-width: 900px)" fetchpriority="high">
 
 <!-- WebP Detection Script --><script>
 (function() {
@@ -992,7 +993,7 @@ h1, h2, h3, h4, h5, h6 {
 
 <style>/* El menu movil oculto (translate-x-full) ensanchaba la pagina en movil */html{overflow-x:clip}</style>
 <!-- Estética B «Etiqueta» (prueba 2026-11-28) -->
-<link rel="stylesheet" href="/css/estetica-b.css?v=1">
+<link rel="stylesheet" href="/css/estetica-b.css?v=2">
 </head><body class="eb font-sans text-neutral-900 bg-white overflow-x-hidden"><!-- Cabecera -->
 <header class="sticky top-0 z-50" id="main-header">
   <div class="eb-top">
@@ -1074,10 +1075,29 @@ h1, h2, h3, h4, h5, h6 {
 <!-- PORTADA · estética B «Etiqueta» (prueba, 2026-11-28) -->
 <section class="eb-hero" aria-label="Presentación">
   <div>
+    <!-- Solo en móvil (variante 2A): foto a sangre con la escala A–G encima.
+         Es la foto de la portada publicada, PROVISIONAL hasta tener una
+         parecida de Raúl. En escritorio no se descarga (GIF de 1 px). -->
+    <div class="eb-fotom">
+      <picture>
+        <source media="(min-width: 901px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+        <source type="image/webp" srcset="/images/hero-movil.webp">
+        <img src="/images/hero-movil.jpg" alt="Técnico certificador con una tableta delante de una vivienda" width="828" height="1242" fetchpriority="high">
+      </picture>
+      <div class="eb-barras" aria-hidden="true">
+        <div class="eb-barra" style="width:52%;background:var(--A)">A</div>
+        <div class="eb-barra" style="width:60%;background:var(--B)">B</div>
+        <div class="eb-barra cl" style="width:68%;background:var(--C)">C</div>
+        <div class="eb-barra cl" style="width:76%;background:var(--D)">D</div>
+        <div class="eb-barra cl" style="width:84%;background:var(--E)">E</div>
+        <div class="eb-barra" style="width:92%;background:var(--F)">F</div>
+        <div class="eb-barra" style="width:100%;background:var(--G)">G</div>
+      </div>
+    </div>
     <p class="eb-eyebrow">Arquitecto técnico colegiado · COAT Almería nº 1.440</p>
     <h1>Certificado Energético<br><em>Oficial en Almería</em></h1>
     <p class="eb-sub">Certificado de eficiencia energética para tu vivienda o local</p>
-    <p class="eb-yo"><img src="/images/raul-mini-160.webp" alt="" width="56" height="56"><span><strong>Soy Raúl Cañadas.</strong> Yo mismo hago la visita, elaboro tu certificado y gestiono el registro.</span></p>
+    <p class="eb-yo"><span><strong>Soy Raúl Cañadas.</strong> Yo mismo hago la visita, elaboro tu certificado y gestiono el registro.</span></p>
     <div class="eb-precio"><b>75 € <small>+ IVA</small></b><span><strong>90,75 € en total.</strong> Tasa y registro en la Junta de Andalucía incluidos. Entrega en 24-48 h.</span></div>
     <div class="eb-ctas">
       <a class="eb-btn wa" href="https://wa.me/34667451538?text=Hola,%20necesito%20información%20sobre%20el%20certificado%20energético"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.56-.01-.188 0-.495.074-.754.371-.26.297-.99.968-.99 2.36 0 1.393 1.015 2.74 1.156 2.93.14.19 2.001 3.055 4.851 4.283.677.292 1.206.465 1.619.594.68.21 1.299.18 1.789.109.546-.082 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>Pedir por WhatsApp</a>
@@ -1103,6 +1123,8 @@ h1, h2, h3, h4, h5, h6 {
     <div class="cab eb-mono"><span>El técnico que firma</span><span>Calificación A → G</span></div>
     <div class="foto">
       <picture>
+        <!-- En móvil esta foto va oculta (2A): que no se descargue. -->
+        <source media="(max-width: 900px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
         <source type="image/webp" srcset="/images/raul-retrato-520.webp 520w, /images/raul-retrato-880.webp 880w" sizes="(max-width: 900px) 92vw, 40vw">
         <img src="/images/raul-retrato-880.jpg" alt="Raúl Cañadas Navarro, arquitecto técnico en Almería" width="880" height="1056" fetchpriority="high">
       </picture>

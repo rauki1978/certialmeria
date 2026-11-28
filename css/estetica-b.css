@@ -76,8 +76,8 @@ body.eb #main-header{background:var(--papel)!important;backdrop-filter:none!impo
 .eb .eb-sub{margin:16px 0 0;font-size:clamp(17px,1.4vw,20px);color:var(--gris);max-width:46ch}
 .eb .eb-yo{margin:18px 0 0;font-size:clamp(18px,1.55vw,22px);line-height:1.4;max-width:40ch;font-weight:500}
 .eb .eb-yo strong{font-weight:700}
-/* En móvil la foto grande queda debajo: aquí va una pequeña junto a la frase. */
-.eb .eb-yo img{display:none}
+/* Foto de arriba, solo en móvil (variante 2A): a sangre, fundida con el papel y con la escala encima. */
+.eb .eb-fotom{display:none}
 .eb .eb-precio{display:flex;align-items:baseline;gap:10px 18px;flex-wrap:wrap;margin:26px 0 0;padding-top:20px;border-top:1px solid var(--tinta)}
 .eb .eb-precio b{font-stretch:78%;font-weight:800;font-size:clamp(46px,5.2vw,80px);line-height:.9;white-space:nowrap}
 .eb .eb-precio b small{font-size:.36em;font-weight:600;font-stretch:100%;color:var(--gris)}
@@ -108,7 +108,28 @@ body.eb #main-header{background:var(--papel)!important;backdrop-filter:none!impo
 .eb .eb-cajetin div:nth-last-child(-n+2){border-bottom:0}
 .eb .eb-cajetin span{color:var(--gris)}
 .eb .eb-cajetin strong{font-weight:650;font-size:15.5px;line-height:1.3}
-@media (max-width:900px){.eb .eb-hero{grid-template-columns:1fr}.eb .eb-yo{display:flex;gap:14px;align-items:center;max-width:none}.eb .eb-yo img{display:block;width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid var(--tinta);flex:none}.eb .eb-ctas .eb-btn{flex:1 1 150px}.eb .eb-carnet .foto{aspect-ratio:5/4.4}}
+@media (max-width:900px){
+  .eb .eb-hero{grid-template-columns:1fr;padding-top:0}
+  /* multiply: el blanco de la foto toma el color del papel y no se ve el borde. */
+  .eb .eb-fotom{display:block;position:relative;margin:0 calc(var(--gut) * -1) -4px;height:clamp(280px,70vw,440px);overflow:hidden}
+  .eb .eb-fotom img{width:100%;height:100%;object-fit:cover;object-position:50% 9%;display:block;mix-blend-mode:multiply}
+  .eb .eb-fotom:after{content:"";position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(to bottom,rgba(246,245,240,0),var(--papel) 96%)}
+  .eb .eb-fotom .eb-barras{z-index:1;width:35%;max-width:190px;bottom:30px;gap:3px}
+  .eb .eb-fotom .eb-barra{height:20px;font-size:13.5px}
+  .eb .eb-yo{max-width:none}
+  .eb .eb-ctas .eb-btn{flex:1 1 150px}
+  /* La ficha de abajo se queda solo con los datos: la foto ya está arriba. */
+  .eb .eb-carnet .cab,.eb .eb-carnet .foto{display:none}
+  .eb .eb-cajetin{border-top:0}
+}
+/* Móvil estrecho: titular en dos líneas para que precio y botones entren en la primera pantalla. */
+@media (max-width:560px){
+  .eb .eb-hero h1{font-size:clamp(28px,9vw,34px);line-height:1}
+  .eb .eb-sub{margin-top:12px;font-size:16.5px;line-height:1.45}
+  .eb .eb-yo{font-size:17px;margin-top:14px}
+  .eb .eb-precio{margin-top:20px;padding-top:16px}
+  .eb .eb-ctas{margin-top:18px}
+}
 
 /* Cifras */
 .eb .eb-ficha{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--tinta);border-bottom:1px solid var(--tinta)}
