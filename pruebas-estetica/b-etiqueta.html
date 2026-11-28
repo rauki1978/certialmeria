@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Boceto B · Etiqueta · CertiAlmería</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--papel:#F6F5F0;--tinta:#16181A;--linea:#D5D2C8;--gris:#66655F;--verde:#2E8B3A;--verde-osc:#1F6B2A;
+--A:#00A651;--B:#50B848;--C:#BFD730;--D:#FFE600;--E:#FDB913;--F:#F37021;--G:#E5231B;--gut:clamp(16px,3.2vw,44px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:'Archivo',system-ui,sans-serif;font-size:17px;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--gut);border-bottom:1px solid var(--linea)}
+.top img{height:44px;width:auto;display:block}
+.nav{display:flex;gap:26px;align-items:center;font-size:15px;font-weight:500}
+.nav .call{border:1px solid var(--tinta);padding:9px 14px;font-family:'IBM Plex Mono',monospace;font-size:13px}
+.escala-fina{display:grid;grid-template-columns:repeat(7,1fr);height:5px}
+.escala-fina i{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,72px);align-items:center;padding:clamp(36px,5vw,76px) var(--gut) clamp(36px,5vw,64px);max-width:1440px;margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--verde-osc);margin-bottom:20px}
+.eyebrow:before{content:"";width:28px;height:1px;background:currentColor}
+h1{font-stretch:84%;font-weight:750;margin:0;font-size:clamp(42px,6.4vw,104px);line-height:.94;letter-spacing:-.015em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--verde)}
+.precio{display:flex;align-items:baseline;gap:14px 18px;flex-wrap:wrap;margin:28px 0 8px;padding-top:22px;border-top:1px solid var(--tinta)}
+.precio b{font-stretch:78%;font-weight:800;font-size:clamp(46px,5.4vw,84px);line-height:.9}
+.precio b small{font-size:.36em;font-weight:600;font-stretch:100%;color:var(--gris)}
+.precio span{font-size:16px;color:var(--gris);max-width:34ch;line-height:1.4}
+.precio span strong{color:var(--tinta)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 22px;font-weight:650;font-size:16px;border:1px solid var(--tinta);border-radius:3px}
+.btn.wa{background:var(--verde);border-color:var(--verde);color:#fff}
+.nota{margin-top:14px;color:var(--gris);font-size:14.5px}
+/* Etiqueta */
+.etiqueta{background:#fff;border:1px solid var(--tinta);padding:22px 22px 0;display:grid;gap:18px}
+.etiqueta .cab{display:flex;justify-content:space-between;gap:12px;color:var(--gris)}
+.barras{display:grid;gap:7px}
+.barra{display:flex;align-items:center;justify-content:space-between;height:38px;padding:0 26px 0 12px;color:#fff;font-weight:800;font-stretch:80%;font-size:22px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%)}
+.barra small{white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.04em;opacity:.95}
+.barra.c,.barra.d,.barra.e{color:var(--tinta)}
+.cajetin{margin:0 -22px;border-top:1px solid var(--tinta);display:grid;grid-template-columns:1fr 1fr}
+.cajetin div{padding:12px 22px;border-right:1px solid var(--linea);border-bottom:1px solid var(--linea);display:grid;gap:2px}
+.cajetin div:nth-child(2n){border-right:0}
+.cajetin div:nth-last-child(-n+2){border-bottom:0}
+.cajetin span{color:var(--gris)}
+.cajetin strong{font-weight:650;font-size:15.5px}
+/* Ficha */
+.ficha{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--tinta);border-bottom:1px solid var(--tinta)}
+.ficha>div{padding:22px var(--gut) 22px;border-right:1px solid var(--linea);display:grid;gap:6px;position:relative}
+.ficha>div:last-child{border-right:0}
+.ficha>div:before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:var(--k)}
+.ficha b{font-stretch:78%;font-weight:800;font-size:clamp(34px,4vw,56px);line-height:.95}
+.ficha span{color:var(--gris);font-size:14.5px}
+/* Pasos */
+.sec{padding:clamp(48px,7vw,96px) var(--gut);max-width:1440px;margin:0 auto}
+.sec-head{display:grid;grid-template-columns:1fr 1.1fr;gap:20px 64px;align-items:end;margin-bottom:36px}
+h2{font-stretch:84%;font-weight:750;font-size:clamp(34px,4.6vw,68px);line-height:.98;letter-spacing:-.01em;margin:0}
+.sec-head p{margin:0;color:var(--gris);max-width:50ch}
+.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--tinta)}
+.paso{padding:18px 20px 6px 0;border-right:1px solid var(--linea);margin-right:20px;display:grid;gap:8px;align-content:start}
+.paso:last-child{border-right:0;margin-right:0}
+.paso i{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;font-style:normal;font-weight:800;color:#fff;background:var(--k)}
+.paso h3{margin:0;font-size:20px;font-weight:700;line-height:1.2}
+.paso p{margin:0;color:var(--gris);font-size:15.5px}
+@media (max-width:900px){.nav a:not(.call){display:none}.hero{grid-template-columns:1fr}.ficha{grid-template-columns:repeat(2,minmax(0,1fr))}.ficha>div:nth-child(2){border-right:0}.ficha>div:nth-child(-n+2){border-bottom:1px solid var(--linea)}.sec-head{grid-template-columns:1fr}.pasos{grid-template-columns:1fr 1fr;row-gap:18px}.top img{height:36px}.btn{flex:1;justify-content:center}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="#"><img src="/logocertialmeriagrande.png" alt="CertiAlmería"></a>
+  <nav class="nav"><a href="#">Certificado</a><a href="#">Precios</a><a href="#">Municipios</a><a href="#">Blog</a><a class="call" href="#">667 45 15 38</a></nav>
+</header>
+<div class="escala-fina" aria-hidden="true"><i style="background:var(--G)"></i><i style="background:var(--F)"></i><i style="background:var(--E)"></i><i style="background:var(--D)"></i><i style="background:var(--C)"></i><i style="background:var(--B)"></i><i style="background:var(--A)"></i></div>
+<section class="hero">
+  <div>
+    <div class="eyebrow mono">Arquitecto técnico colegiado · COAT Almería nº 1.440</div>
+    <h1>Certificado energético <em>oficial en Almería</em></h1>
+    <div class="precio"><b>75 € <small>+ IVA</small></b><span><strong>90,75 € en total.</strong> Tasa y registro en la Junta de Andalucía incluidos. Entrega en 24-48 h.</span></div>
+    <div class="ctas"><a class="btn wa" href="#">Pedir por WhatsApp</a><a class="btn" href="#">Que me llame Raúl</a></div>
+    <p class="nota">★ 5,0 en Google · 37 opiniones · Más de 3.000 certificados</p>
+  </div>
+  <div class="etiqueta" role="img" aria-label="Escala de calificación energética de la A a la G">
+    <div class="cab mono"><span>Calificación energética</span><span>A → G</span></div>
+    <div class="barras">
+      <div class="barra" style="width:56%;background:var(--A)">A<small>más eficiente</small></div>
+      <div class="barra" style="width:62%;background:var(--B)">B</div>
+      <div class="barra c" style="width:74%;background:var(--C)">C</div>
+      <div class="barra d" style="width:68%;background:var(--D)">D</div>
+      <div class="barra e" style="width:80%;background:var(--E)">E</div>
+      <div class="barra" style="width:86%;background:var(--F)">F</div>
+      <div class="barra" style="width:92%;background:var(--G)">G<small>menos eficiente</small></div>
+    </div>
+    <div class="cajetin">
+      <div><span class="mono">Técnico</span><strong>Raúl Cañadas Navarro</strong></div>
+      <div><span class="mono">Colegiado</span><strong>COAT Almería nº 1.440</strong></div>
+      <div><span class="mono">Registro</span><strong>Junta de Andalucía</strong></div>
+      <div><span class="mono">Entrega</span><strong>24-48 h desde la visita</strong></div>
+    </div>
+  </div>
+</section>
+<section class="ficha">
+  <div style="--k:var(--A)"><b>90,75 €</b><span>precio final: 75 € + IVA, con tasa y registro</span></div>
+  <div style="--k:var(--B)"><b>24-48 h</b><span>de la visita al certificado registrado</span></div>
+  <div style="--k:var(--C)"><b>+3.000</b><span>certificados emitidos en Almería</span></div>
+  <div style="--k:var(--E)"><b>23 años</b><span>de experiencia como arquitecto técnico</span></div>
+</section>
+<section class="sec">
+  <div class="sec-head">
+    <div><div class="eyebrow mono">Cómo funciona</div><h2>De la llamada al registro</h2></div>
+    <p>Cuatro datos y te llamo yo el mismo día. Lo demás te lo pido por teléfono. No pagas nada hasta que el certificado está hecho.</p>
+  </div>
+  <div class="pasos">
+    <div class="paso" style="--k:var(--F)"><i>1</i><h3>Me dejas tu teléfono</h3><p>Nombre, teléfono, municipio y tipo de inmueble.</p></div>
+    <div class="paso" style="--k:var(--E)"><i>2</i><h3>Visita al inmueble</h3><p>Voy yo, mido y tomo los datos.</p></div>
+    <div class="paso" style="--k:var(--B)"><i>3</i><h3>Certificado y etiqueta</h3><p>Lo elaboro y lo firmo como técnico colegiado.</p></div>
+    <div class="paso" style="--k:var(--A)"><i>4</i><h3>Registro en la Junta</h3><p>Lo registro y te lo mando por email y WhatsApp.</p></div>
+  </div>
+</section>
+</body>
+</html>
