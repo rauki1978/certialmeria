@@ -400,6 +400,7 @@ El criterio de fondo es el que ya estaba escrito en `js/lead-form.js`: **vale m�
 - Contenido: «22 años» pasa a 23 (dato de `negocio.md`); fuera el distintivo «Servicio Oficial Certificado», la franja de confianza bajo la portada y el enlace «Inicio» del menú de escritorio (sigue en el móvil).
 - El formulario `#wizard-form` y los 13 `<script>` quedan idénticos a D29; solo cambia su aspecto por CSS. `title`, meta, canonical y JSON-LD, iguales; un solo `h1` con el mismo texto.
 - Los bocetos de las tres direcciones (`pruebas-estetica/`) no se publican; siguen en la rama `estetica/prueba-2026-11-28`.
+- **Ajuste del mismo día (Raúl: «pensaba que la imagen no estaba encuadrada, sino que se difuminaba»):** ninguna foto lleva marco; se difuminan en el papel con `mask-image`. En escritorio la ficha pierde borde y cabecera y usa la misma foto que el móvil. En «Tu certificado, en manos del mejor profesional» entra su foto con brazos cruzados y camisa blanca, a petición suya.
 
 **Motivo.** Raúl pidió el estilo de Aparejador Almería adaptado a CertiAlmería. De tres direcciones (A «Gemela», B «Etiqueta», C «Cercana») eligió la B, pero la veía impersonal; por eso lleva su foto y texto en primera persona («Soy Raúl Cañadas. Yo mismo hago la visita…»). Copiar Aparejador tal cual confundía las dos marcas y daba tono caro a un servicio de 90,75 €.
 
