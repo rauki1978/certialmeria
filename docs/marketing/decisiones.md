@@ -391,6 +391,26 @@ El criterio de fondo es el que ya estaba escrito en `js/lead-form.js`: **vale m�
 
 ---
 
+## 2026-11-29 · D30 · La portada pasa a la estética B «Etiqueta», con la foto de Raúl
+
+**Decisión (Raúl: «publica»).**
+- Solo la portada (`index.html`) cambia de aspecto: hoja nueva `css/estetica-b.css` (todo bajo `body.eb`), tipografías Archivo e IBM Plex Mono de Google Fonts, fondo claro, precio arriba y la escala A–G con los colores del anillo del logo como seña propia. El resto de páginas sigue igual.
+- En móvil (hasta 900 px), arriba, a todo el ancho, va la foto de Raúl delante de una casa blanca, con la escala A–G encima. En escritorio, la ficha «El técnico que firma» lleva la misma foto. Las miniaturas redondas de la cita y de «Te llamo yo» también.
+- La foto parte de su foto real (cabeza sin generar) y está retocada y ampliada con IA; sin aviso de IA, por decisión de Raúl («soy yo el de la foto»). Detalle en la agencia, `13-PRODUCCION-UGC-IA/clon-raul/FICHA_FOTOS.md`.
+- Contenido: «22 años» pasa a 23 (dato de `negocio.md`); fuera el distintivo «Servicio Oficial Certificado», la franja de confianza bajo la portada y el enlace «Inicio» del menú de escritorio (sigue en el móvil).
+- El formulario `#wizard-form` y los 13 `<script>` quedan idénticos a D29; solo cambia su aspecto por CSS. `title`, meta, canonical y JSON-LD, iguales; un solo `h1` con el mismo texto.
+- Los bocetos de las tres direcciones (`pruebas-estetica/`) no se publican; siguen en la rama `estetica/prueba-2026-11-28`.
+
+**Motivo.** Raúl pidió el estilo de Aparejador Almería adaptado a CertiAlmería. De tres direcciones (A «Gemela», B «Etiqueta», C «Cercana») eligió la B, pero la veía impersonal; por eso lleva su foto y texto en primera persona («Soy Raúl Cañadas. Yo mismo hago la visita…»). Copiar Aparejador tal cual confundía las dos marcas y daba tono caro a un servicio de 90,75 €.
+
+**Alternativas descartadas.** *A «Gemela»:* demasiado igual a Aparejador. *C «Cercana»:* menos clara para un precio cerrado. *La foto de stock de antes:* no era Raúl y al lado pone «Soy Raúl Cañadas». *Fotos generadas enteras con IA:* cambiaban la cara; por eso se pegó su cabeza real.
+
+**Pendiente.** Alojar las tipografías en la propia web (hoy salen de Google Fonts, que la CSP ya permite). Medir con Lighthouse. Llevar la estética al resto de páginas es otro trabajo (cada página lleva sus estilos y `lead-form.js` pinta su formulario).
+
+**Cómo se revisará.** El 2026-12-29: en GA4, tasa de `generate_lead` y clics a WhatsApp de la portada, frente a los 30 días anteriores (D28 y D29).
+
+---
+
 ## Plantilla para las próximas entradas
 
     ## AAAA-MM-DD · Dn · Título breve
