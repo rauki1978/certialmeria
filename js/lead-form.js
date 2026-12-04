@@ -220,7 +220,7 @@
   var PARAMETROS_ORIGEN = ["gclid", "gbraid", "wbraid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
 
   function origenUrl() {
-    var trozos = [];
+    var trozos = window.caeCanal ? ["canal=" + window.caeCanal] : []; // medicion.js
     try {
       var p = new URLSearchParams(location.search);
       PARAMETROS_ORIGEN.forEach(function (k) {

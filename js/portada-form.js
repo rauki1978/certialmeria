@@ -71,7 +71,7 @@
   // traiga la URL (gclid de Google Ads, UTM). Solo se lee la URL; no se guarda
   // nada en el navegador. Mismo criterio que origenUrl() de /js/lead-form.js.
   function origenUrl() {
-    var trozos = [];
+    var trozos = window.caeCanal ? ["canal=" + window.caeCanal] : []; // medicion.js
     try {
       var p = new URLSearchParams(location.search);
       ["gclid", "gbraid", "wbraid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(function (k) {

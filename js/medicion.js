@@ -22,12 +22,47 @@
  *
  * El origen de la visita (ficha de Google, búsqueda, anuncio...) lo pone GA4
  * solo; para distinguir la ficha, su enlace a la web lleva utm_source=gmb.
+ *
+ * Referencia del canal (2026-12-04): para saber de dónde viene cada cliente
+ * aunque rechace las cookies, el mensaje de WhatsApp acaba en «(Ref. X)» y el
+ * formulario lleva canal=X. A = Google Ads, O = búsqueda normal, F = ficha de
+ * Google. No se guarda nada en el navegador: al pasar de página, la letra va en
+ * el enlace (#ref=X). Sin letra, no se sabe. La app las lee en lib/canal.ts.
  */
 (function () {
   "use strict";
 
   if (window.__caeMedicion) return;
   window.__caeMedicion = true;
+
+  var CANAL = (function () {
+    var p;
+    try { p = new URLSearchParams(location.search); } catch (e) { return ""; }
+    if (p.get("gclid") || p.get("gbraid") || p.get("wbraid") || p.get("utm_medium") === "cpc") return "A";
+    if (p.get("utm_source") === "gmb") return "F";
+    var heredado = location.hash.match(/^#ref=([AOF])$/);
+    if (heredado) return heredado[1];
+    var viene = "";
+    try { viene = new URL(document.referrer).hostname; } catch (e) { /* sin página anterior */ }
+    return /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|ecosia\.org|search\.yahoo\.com|search\.brave\.com)$/.test(viene) ? "O" : "";
+  })();
+  window.caeCanal = CANAL;
+
+  /** Pone «(Ref. X)» al final del mensaje de WhatsApp. */
+  function marcarWhatsApp(a) {
+    if (!CANAL || !/wa\.me\/34667451538/.test(a.href)) return;
+    var u;
+    try { u = new URL(a.href); } catch (e) { return; }
+    var texto = u.searchParams.get("text") || "Hola, quiero información sobre el certificado energético.";
+    if (/\(Ref\. [AOF]\)$/.test(texto)) return;
+    a.href = u.origin + u.pathname + "?text=" + encodeURIComponent(texto + " (Ref. " + CANAL + ")");
+  }
+
+  /** Lleva la letra a la página siguiente de esta web. */
+  function pasarCanal(a) {
+    if (!CANAL || a.origin !== location.origin || a.hash || a.pathname === location.pathname) return;
+    a.hash = "ref=" + CANAL;
+  }
 
   function meta(evento) {
     if (typeof window.fbq === "function") window.fbq("track", evento);
@@ -48,8 +83,11 @@
       enviar("clic_telefono", { enlace: href.replace(/^tel:/i, "") });
       meta("Contact");
     } else if (/(wa\.me|api\.whatsapp\.com)/i.test(href)) {
+      marcarWhatsApp(a);
       enviar("clic_whatsapp");
       meta("Contact");
+    } else {
+      pasarCanal(a);
     }
   }, true);
 
