@@ -1,0 +1,151 @@
+/* CertiAlmería · opción 1 «Familia» (previa, 2026-12-05)
+   El estilo común de Aparejador, Licencias, Perito y Revisa360: portada oscura,
+   titular condensado enorme, un solo color vivo y esquinas rectas.
+   El color de CertiAlmería es el verde de la letra A; la escala A–G se queda como seña.
+   Todo va bajo html.fam para no tocar nada si la hoja no se carga. */
+
+@font-face{font-family:"Sofia Sans";src:url(/fonts/SofiaSans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url(/fonts/SofiaSans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url(/fonts/SofiaSans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url(/fonts/SofiaSansExtraCondensed-800.woff2) format("woff2");font-weight:800;font-display:swap}
+
+html.fam{--cal:#F3F3EF;--cal-2:#E9E8E2;--tinta:#0C151E;--noche:#0B141C;--noche-2:#16222D;--gris:#46505A;--gris-cl:#C3C9CE;--raya:#CFD0CA;--raya-osc:#ffffff2e;
+  --ac:#00A651;--ac-osc:#00813F;--ac-vivo:#2BD16F;--wa:#1FA855;
+  --cuerpo:"Sofia Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--t:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif}
+
+/* ───────── Portada (body.eb) ───────── */
+html.fam body.eb{--papel:var(--cal);--tinta-2:var(--tinta);--linea:var(--raya);--gris:#46505A;--verde:var(--ac);--verde-osc:var(--ac-osc);--f:var(--cuerpo);--mono:var(--cuerpo);font-size:18px}
+html.fam .eb h1,html.fam .eb .eb-h2,html.fam .eb .eb-precio b,html.fam .eb .stat-number,html.fam .eb .eb-barra,html.fam .eb h3{font-family:var(--t)!important;font-weight:800!important;font-stretch:normal!important;letter-spacing:-.004em}
+html.fam .eb .eb-h2{font-size:clamp(50px,6.4vw,104px);line-height:.88}
+html.fam .eb .eb-mono,html.fam .eb .eb-eyebrow,html.fam .eb .et{font-family:var(--cuerpo)!important;font-weight:700!important;letter-spacing:.07em}
+html.fam .eb .eb-btn,html.fam .eb .eb-call,html.fam .eb .eb-burger{border-radius:0}
+html.fam .eb .eb-btn{min-height:54px;font-weight:700;font-size:17px}
+html.fam .eb .eb-btn.wa{background:var(--ac);border-color:var(--ac);color:var(--tinta)}
+html.fam .eb .eb-btn.wa:hover{background:#fff;border-color:#fff;color:var(--tinta)}
+html.fam .eb .eb-osc{background:var(--noche)}
+html.fam .eb .eb-osc .eb-eyebrow{color:var(--ac-vivo)}
+
+/* Cabecera oscura, el logo en blanco y la escala debajo */
+html.fam body.eb #main-header{background:var(--noche)!important}
+html.fam .eb .eb-logo img{filter:brightness(0) invert(1)}
+html.fam .eb .eb-nav a{color:#fff}
+html.fam .eb .eb-call{color:#fff;border-color:#ffffff80}
+html.fam .eb .eb-call:hover{background:#fff;color:var(--tinta)}
+html.fam .eb .eb-burger{border-color:#ffffff80}
+html.fam .eb .eb-burger div{background:#fff}
+html.fam .eb .eb-escala{height:4px}
+
+/* Portada oscura a todo el ancho */
+html.fam .eb .eb-hero{background:var(--noche);color:#fff;box-shadow:0 0 0 100vmax var(--noche);clip-path:inset(0 -100vmax);padding-block:clamp(36px,5vw,84px) clamp(40px,5vw,80px);align-items:end}
+html.fam .eb .eb-hero h1{color:#fff;font-size:clamp(66px,8.4vw,148px);line-height:.84}
+html.fam .eb .eb-hero h1 em{display:block;color:var(--ac-vivo)}
+html.fam .eb .eb-hero .eb-eyebrow{color:var(--gris-cl)}
+html.fam .eb .eb-sub{color:var(--gris-cl)}
+html.fam .eb .eb-yo{color:#fff}
+html.fam .eb .eb-precio{border-top-color:#ffffff59}
+html.fam .eb .eb-precio b{color:#fff;font-size:clamp(56px,5.6vw,92px)}
+html.fam .eb .eb-precio b small{color:var(--gris-cl);font-family:var(--cuerpo);font-weight:600}
+html.fam .eb .eb-precio span{color:var(--gris-cl)}
+html.fam .eb .eb-precio span strong{color:#fff}
+html.fam .eb .eb-hero .eb-btn:not(.wa){border-color:#ffffffa6;color:#fff;background:#0b141c80}
+html.fam .eb .eb-hero .eb-btn:not(.wa):hover{background:#fff;color:var(--tinta)}
+html.fam .eb .eb-pruebas{color:var(--gris-cl)}
+html.fam .eb .eb-pruebas .st{color:#F5C542}
+html.fam .eb .eb-incluye{border-top-color:var(--raya-osc)}
+html.fam .eb .eb-carnet .foto img{mix-blend-mode:normal!important;filter:brightness(.86) contrast(1.04)}
+html.fam .eb .eb-cajetin{border-top-color:#ffffff59}
+html.fam .eb .eb-cajetin div{border-color:var(--raya-osc)}
+html.fam .eb .eb-cajetin span{color:#9BA4AB}
+html.fam .eb .eb-cajetin strong{color:#fff}
+html.fam .eb .eb-barra{font-size:17px}
+@media (max-width:900px){
+  html.fam .eb .eb-fotom img{mix-blend-mode:normal!important;filter:brightness(.86)}
+  html.fam .eb .eb-hero h1{font-size:clamp(54px,15.5vw,96px);line-height:.86}
+}
+@media (max-width:560px){
+  html.fam .eb .eb-hero h1{font-size:15.5vw}
+  html.fam .eb .eb-precio b{font-size:58px}
+}
+
+/* ───────── Páginas interiores (Tailwind) ───────── */
+html.fam body:not(.eb){font-family:var(--cuerpo)!important;background:var(--cal)!important;color:var(--tinta)}
+html.fam body:not(.eb) *{border-radius:0!important}
+html.fam body:not(.eb) [class*="shadow"]{box-shadow:none!important}
+html.fam body:not(.eb) .text-shadow{text-shadow:none!important}
+html.fam body:not(.eb) h1,html.fam body:not(.eb) h2,html.fam body:not(.eb) h3,html.fam body:not(.eb) .font-display,html.fam body:not(.eb) .font-black{font-family:var(--t)!important;font-weight:800!important;letter-spacing:-.004em!important}
+html.fam body:not(.eb) h2{font-size:clamp(46px,5.6vw,88px)!important;line-height:.88!important;text-wrap:balance;color:inherit}
+html.fam body:not(.eb) h3{font-size:30px!important;line-height:1!important}
+html.fam body:not(.eb) .bg-white{background-color:var(--cal)!important}
+html.fam body:not(.eb) .bg-neutral-50,html.fam body:not(.eb) .bg-gray-50{background-color:var(--cal-2)!important}
+html.fam body:not(.eb) .text-primary,html.fam body:not(.eb) .text-secondary,html.fam body:not(.eb) .text-accent{color:var(--ac-osc)!important}
+html.fam body:not(.eb) [class*="border-primary"],html.fam body:not(.eb) [class*="border-secondary"],html.fam body:not(.eb) [class*="border-accent"]{border-color:var(--tinta)!important}
+/* Botones: verde de la A, recto, texto oscuro */
+html.fam body:not(.eb) a[class*="bg-gradient-to-r"],html.fam body:not(.eb) a.bg-primary,html.fam body:not(.eb) a.bg-whatsapp,html.fam body:not(.eb) button[class*="bg-gradient"]{background:var(--ac)!important;color:var(--tinta)!important;transform:none!important}
+html.fam body:not(.eb) a[class*="bg-gradient-to-r"]:hover{background:#fff!important}
+/* Cabecera oscura */
+html.fam body:not(.eb) #main-header,html.fam body:not(.eb) #main-header>div{background:var(--noche)!important;backdrop-filter:none!important}
+html.fam body:not(.eb) #main-header img[alt="CertiAlmería"]{filter:brightness(0) invert(1)}
+html.fam body:not(.eb) #main-header .text-neutral-600,html.fam body:not(.eb) #main-header .text-neutral-700,html.fam body:not(.eb) #main-header nav a{color:#fff!important}
+html.fam body:not(.eb) #main-header .text-primary{color:var(--ac-vivo)!important}
+html.fam body:not(.eb) #main-header::after{content:"";display:block;height:4px;background:linear-gradient(90deg,#E5231B 0 14.28%,#F37021 0 28.57%,#FDB913 0 42.85%,#FFE600 0 57.14%,#BFD730 0 71.42%,#50B848 0 85.71%,#00A651 0)}
+/* Portada de cada página: oscura, a la izquierda, titular enorme */
+html.fam body:not(.eb) .hero-bg{background:var(--noche)!important;text-align:left!important;min-height:0!important;padding-block:clamp(48px,6vw,96px)!important}
+html.fam body:not(.eb) .hero-bg::before,html.fam body:not(.eb) .hero-bg::after{display:none!important}
+html.fam body:not(.eb) .hero-bg .max-w-4xl{max-width:none!important}
+html.fam body:not(.eb) .hero-bg h1{font-size:clamp(52px,6vw,104px)!important;line-height:.86!important;max-width:18ch;margin-bottom:28px!important}
+html.fam body:not(.eb) .hero-bg p{color:var(--gris-cl);max-width:62ch;opacity:1!important}
+html.fam body:not(.eb) .hero-bg .justify-center{justify-content:flex-start!important}
+html.fam body:not(.eb) .hero-bg .mx-auto{margin-inline:0!important}
+html.fam body:not(.eb) .hero-bg [class*="bg-white"]{background:transparent!important;border:1px solid var(--raya-osc)!important;backdrop-filter:none!important;text-align:left}
+html.fam body:not(.eb) .hero-bg [class*="bg-white"] *{color:#fff!important}
+html.fam body:not(.eb) .hero-bg [class*="bg-white"] .text-4xl,html.fam body:not(.eb) .hero-bg [class*="bg-white"] .text-3xl{font-family:var(--t);font-weight:800;font-size:44px;line-height:1}
+html.fam body:not(.eb) .hero-bg [class*="bg-white"] .text-2xl{color:var(--ac-vivo)!important;font-family:var(--t);font-weight:800}
+/* Bloques de cierre y pie oscuros */
+html.fam body:not(.eb) .bg-gradient-primary,html.fam body:not(.eb) footer{background:var(--noche)!important}
+html.fam body:not(.eb) .bg-gradient-primary h2{color:#fff}
+@media (max-width:640px){
+  html.fam body:not(.eb) .hero-bg h1{font-size:13.5vw!important}
+  html.fam body:not(.eb) h2{font-size:12vw!important}
+}
+html.fam .eb .eb-junta{padding-top:clamp(56px,7.5vw,104px)}
+
+/* ───────── Variante «Luz» (previa): sin foto, portada clara, logo en color ───────── */
+html.fam.luz body.eb #main-header{background:var(--cal)!important}
+html.fam.luz .eb .eb-logo img{filter:none}
+html.fam.luz .eb .eb-nav a{color:var(--tinta)}
+html.fam.luz .eb .eb-call{color:var(--tinta);border-color:var(--tinta)}
+html.fam.luz .eb .eb-burger{border-color:var(--tinta)}
+html.fam.luz .eb .eb-burger div{background:var(--tinta)}
+html.fam.luz .eb .eb-hero{background:var(--cal);color:var(--tinta);box-shadow:0 0 0 100vmax var(--cal)}
+html.fam.luz .eb .eb-hero h1{color:var(--tinta)}
+html.fam.luz .eb .eb-hero h1 em{color:var(--ac)}
+html.fam.luz .eb .eb-hero .eb-eyebrow,html.fam.luz .eb .eb-sub,html.fam.luz .eb .eb-precio span,html.fam.luz .eb .eb-precio b small,html.fam.luz .eb .eb-pruebas{color:var(--gris)}
+html.fam.luz .eb .eb-yo,html.fam.luz .eb .eb-precio b,html.fam.luz .eb .eb-precio span strong{color:var(--tinta)}
+html.fam.luz .eb .eb-precio{border-top-color:var(--tinta)}
+html.fam.luz .eb .eb-incluye{border-top-color:var(--raya)}
+html.fam.luz .eb .eb-hero .eb-btn:not(.wa){border-color:var(--tinta);color:var(--tinta);background:transparent}
+html.fam.luz .eb .eb-hero .eb-btn:not(.wa):hover{background:var(--tinta);color:#fff}
+html.fam.luz .eb .eb-pruebas .st{color:#B8860B}
+html.fam.luz .eb .eb-cajetin{border-top-color:var(--tinta)}
+html.fam.luz .eb .eb-cajetin div{border-color:var(--raya)}
+html.fam.luz .eb .eb-cajetin span{color:var(--gris)}
+html.fam.luz .eb .eb-cajetin strong{color:var(--tinta)}
+/* La escala A–G, grande, ocupa el sitio de la foto */
+html.fam.luz .eb .eb-carnet .foto,html.fam.luz .eb .eb-fotom{background:none!important;aspect-ratio:auto!important;height:auto!important;overflow:visible}
+html.fam.luz .eb .eb-carnet .foto picture,html.fam.luz .eb .eb-fotom picture{display:none}
+html.fam.luz .eb .eb-carnet .foto .eb-barras,html.fam.luz .eb .eb-fotom .eb-barras{position:static;width:100%;max-width:none;gap:8px;margin-bottom:22px}
+html.fam.luz .eb .eb-carnet .eb-barra{height:62px;font-size:44px;padding-left:20px;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,0 100%)}
+html.fam.luz .eb .eb-fotom{display:none!important}
+@media (max-width:900px){html.fam.luz .eb .eb-carnet .foto{display:block!important}html.fam.luz .eb .eb-carnet .eb-barra{height:34px;font-size:24px}}
+
+/* ───────── Variante «Fachada» (previa): vídeo de una fachada en lugar de la foto ───────── */
+html.fam .eb video.eb-video{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.86) contrast(1.04)}
+html.fam .eb .eb-carnet .foto video{object-position:50% 30%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 22%,#000 92%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 80%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 22%,#000 92%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 80%,transparent 100%);mask-composite:intersect}
+html.fam .eb .eb-fotom video{object-position:50% 38%;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
+html.fam .eb .eb-ia{position:absolute;right:10px;top:10px;z-index:2;background:#0b141ccc;color:#fff;font:600 12px var(--cuerpo);padding:3px 8px}
+@media (max-width:900px){html.fam:not(.luz) .eb .eb-carnet{background:transparent;border:0}}
+html.fam.luz .eb .eb-firma{display:none}
+html.fam.luz .eb .eb-carnet{background:transparent;border:0}
+
+/* Bloques verdes en línea (Profesionales, IRPF): noche */
+html.fam section[style*="#0f3d22"],html.fam section[style*="#14532d"],html.fam section[style*="#0f2e1c"]{background:var(--noche)!important}
