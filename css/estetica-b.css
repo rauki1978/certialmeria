@@ -1,3 +1,7 @@
+@font-face{font-family:"Sofia Sans";src:url(/fonts/SofiaSans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url(/fonts/SofiaSans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url(/fonts/SofiaSans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url(/fonts/SofiaSansExtraCondensed-800.woff2) format("woff2");font-weight:800;font-display:swap}
 /* CertiAlmería · estética B «Etiqueta» (prueba, 2026-11-28)
    Papel claro, tinta, líneas finas y la escala A–G del logo como seña.
    Todo va bajo body.eb para ganar a los estilos en línea de la página. */
@@ -288,3 +292,18 @@ body.eb footer{background:var(--tinta)!important;font-family:var(--f)}
 body.eb footer .rounded-lg,body.eb footer .rounded-xl,body.eb footer .rounded-full{border-radius:3px!important}
 body.eb footer .text-primary,body.eb footer .hover\:text-primary:hover{color:var(--B)!important}
 body.eb footer .bg-primary,body.eb footer .bg-secondary{background-color:var(--verde)!important}
+
+/* 2026-12-05 (D31): la letra de las webs hermanas. Sofia Sans en el texto y
+   Sofia Sans Extra Condensed en titulares y cifras, alojadas en /fonts/. */
+
+body.eb{--cuerpo:"Sofia Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--t:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;--f:var(--cuerpo);--mono:var(--cuerpo);font-size:18px}
+body.eb h1,body.eb h3,.eb .eb-h2,.eb .eb-precio b,.eb .stat-number,.eb .eb-barra{font-family:var(--t)!important;font-weight:800!important;font-stretch:normal!important;letter-spacing:-.004em}
+.eb .eb-hero h1{font-size:clamp(60px,7.6vw,128px);line-height:.86}
+.eb .eb-h2{font-size:clamp(46px,5.8vw,92px);line-height:.88}
+.eb .eb-precio b{font-size:clamp(56px,5.6vw,92px)}
+.eb .eb-precio b small{font-family:var(--cuerpo);font-weight:600}
+.eb .eb-mono,.eb .eb-eyebrow,.eb .et,.eb .eb-call{font-family:var(--cuerpo)!important;font-weight:700!important;letter-spacing:.07em}
+.eb .eb-call{letter-spacing:.02em}
+.eb .eb-btn{font-weight:700;font-size:17px}
+@media (max-width:560px){.eb .eb-hero h1{font-size:14vw;line-height:.88}}
+

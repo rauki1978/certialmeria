@@ -1,0 +1,60 @@
+@font-face{font-family:"Sofia Sans";src:url(/fonts/SofiaSans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url(/fonts/SofiaSans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url(/fonts/SofiaSans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url(/fonts/SofiaSansExtraCondensed-800.woff2) format("woff2");font-weight:800;font-display:swap}
+/* CertiAlmería · opción 2: la estética «Etiqueta» de la portada (D30) llevada
+   a las páginas interiores (2026-12-05, D31). Papel claro, tinta, líneas
+   finas, la letra de las webs hermanas (Sofia Sans) y la escala A–G bajo la
+   cabecera. Todo va bajo html.etq: si la hoja no carga, la página sigue como antes. */
+
+html.etq{--papel:#F6F5F0;--blanco:#fff;--tinta:#16181A;--linea:#D5D2C8;--gris:#5F5E58;--verde:#2E8B3A;--verde-osc:#1F6B2A;--wa:#1FA855;
+  --cuerpo:"Sofia Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--t:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;--f:var(--cuerpo);--mono:var(--cuerpo)}
+html.etq body{font-family:var(--f)!important;background:var(--papel)!important;color:var(--tinta);font-size:17px}
+html.etq body *{border-radius:3px}
+html.etq body [class*="shadow"]{box-shadow:none!important}
+html.etq body .text-shadow{text-shadow:none!important}
+html.etq h1,html.etq h2,html.etq h3,html.etq .font-display,html.etq .font-black{font-family:var(--f)!important;font-stretch:84%;font-weight:750!important;letter-spacing:-.012em}
+html.etq h2{font-size:clamp(32px,4.4vw,60px)!important;line-height:1!important;text-wrap:balance}
+html.etq .bg-white{background-color:var(--blanco)!important}
+html.etq .bg-neutral-50,html.etq .bg-gray-50{background-color:var(--papel)!important}
+html.etq .text-primary,html.etq .text-secondary,html.etq .text-accent{color:var(--verde-osc)!important}
+html.etq [class*="border-primary"],html.etq [class*="border-secondary"],html.etq [class*="border-accent"]{border-color:var(--tinta)!important}
+html.etq a[class*="bg-gradient-to-r"],html.etq a.bg-primary,html.etq button[class*="bg-gradient"]{background:var(--tinta)!important;color:#fff!important;border-radius:3px!important;transform:none!important}
+html.etq a[href*="wa.me"][class*="bg-gradient-to-r"],html.etq a.bg-whatsapp{background:var(--wa)!important}
+html.etq a[class*="rounded-full"]{border-radius:3px!important}
+/* Cabecera clara con la escala A–G debajo */
+html.etq #main-header,html.etq #main-header>div{background:var(--papel)!important;backdrop-filter:none!important}
+html.etq #main-header::after{content:"";display:block;height:5px;background:linear-gradient(90deg,#E5231B 0 14.28%,#F37021 0 28.57%,#FDB913 0 42.85%,#FFE600 0 57.14%,#BFD730 0 71.42%,#50B848 0 85.71%,#00A651 0)}
+html.etq #main-header .text-2xl{font-family:var(--f);font-stretch:80%}
+html.etq #main-header .text-xs{font-family:var(--mono);font-weight:500!important;text-transform:uppercase;letter-spacing:.05em}
+/* Portada de cada página: papel, tinta, a la izquierda */
+html.etq .hero-bg{background:var(--papel)!important;color:var(--tinta)!important;text-align:left!important;min-height:0!important;padding-block:clamp(40px,5vw,80px)!important}
+html.etq .hero-bg::before,html.etq .hero-bg::after{display:none!important}
+html.etq .hero-bg .max-w-4xl{max-width:none!important}
+html.etq .hero-bg .mx-auto{margin-inline:0!important}
+html.etq .hero-bg .justify-center{justify-content:flex-start!important}
+html.etq .hero-bg h1{font-size:clamp(38px,5.4vw,82px)!important;line-height:.98!important;max-width:20ch;color:var(--tinta)}
+html.etq .hero-bg p{color:var(--gris);opacity:1!important;max-width:60ch}
+html.etq .hero-bg [class*="bg-white"]{background:var(--blanco)!important;border:1px solid var(--tinta)!important;text-align:left;position:relative;backdrop-filter:none!important}
+html.etq .hero-bg [class*="bg-white"]::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:5px;background:var(--k,#00A651)}
+html.etq .hero-bg .grid>div:nth-child(1){--k:#00A651}html.etq .hero-bg .grid>div:nth-child(2){--k:#FDB913}html.etq .hero-bg .grid>div:nth-child(3){--k:#F37021}
+html.etq .hero-bg [class*="bg-white"] .text-lg,html.etq .hero-bg [class*="bg-white"] .text-sm{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--gris)!important}
+html.etq .hero-bg [class*="bg-white"] .text-4xl{font-stretch:78%;font-weight:800}
+html.etq .hero-bg [class*="bg-white\/20"]{background:transparent!important;border:0!important;border-top:1px solid var(--tinta)!important;padding-inline:0}
+html.etq .hero-bg [class*="bg-white\/20"]::before{display:none}
+html.etq .hero-bg [class*="bg-white\/20"] *{color:var(--tinta)!important}
+html.etq .bg-gradient-primary,html.etq footer{background:var(--tinta)!important}
+
+/* Letra */
+
+html.etq body{font-family:var(--cuerpo)!important;font-size:18px}
+html.etq body h1,html.etq body h2,html.etq body h3,html.etq body .font-display,html.etq body .font-black,html.etq body .hero-bg [class*="bg-white"] .text-4xl,html.etq body #main-header .text-2xl{font-family:var(--t)!important;font-weight:800!important;font-stretch:normal!important;letter-spacing:-.004em!important}
+html.etq body h2{font-size:clamp(44px,5.4vw,84px)!important;line-height:.9!important}
+html.etq body h3{font-size:30px!important;line-height:1!important}
+html.etq body .hero-bg h1{font-size:clamp(50px,6vw,100px)!important;line-height:.88!important;max-width:18ch}
+html.etq body .hero-bg [class*="bg-white"] .text-lg,html.etq body .hero-bg [class*="bg-white"] .text-sm,html.etq body #main-header .text-xs{font-family:var(--cuerpo)!important;font-weight:700!important;letter-spacing:.07em}
+@media (max-width:640px){html.etq body .hero-bg h1{font-size:12.5vw!important}html.etq body h2{font-size:11.5vw!important}}
+
+/* Bloques oscuros que llevan el verde en línea (Profesionales, IRPF): tinta */
+html.etq section[style*="#0f3d22"],html.etq section[style*="#14532d"],html.etq section[style*="#0f2e1c"]{background:var(--tinta)!important}
+html.etq .pro-hero h1 span,html.etq .pro-hero .text-green-300,html.etq .pro-hero .text-green-200{color:#7FD08A!important}

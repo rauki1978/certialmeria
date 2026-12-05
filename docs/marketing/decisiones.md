@@ -412,6 +412,25 @@ El criterio de fondo es el que ya estaba escrito en `js/lead-form.js`: **vale m�
 
 ---
 
+## 2026-12-05 · D31 · Toda la web con la estética «Etiqueta» y la letra de las webs hermanas
+
+**Decisión (Raúl: «La 2 pero la tipografía de la 1», y «Sí» para llevarla a todas las páginas).**
+- La portada sigue con la estética B «Etiqueta» de D30 (papel claro, su foto, escala A–G). Solo cambia la letra: **Sofia Sans** en el texto y **Sofia Sans Extra Condensed 800** en titulares y cifras, la de Aparejador Almería, Licencias Almería, Perito Edificación y Revisa360. Fuera Archivo e IBM Plex Mono.
+- Las letras se alojan en la propia web (`/fonts/`, licencia OFL en `fonts/sofiasans-OFL.txt`): la portada ya no pide nada a Google Fonts. Era un pendiente de D30.
+- Las 76 páginas interiores pasan a la estética Etiqueta con una sola hoja nueva, `css/etiqueta-interior.css`, que manda sobre Tailwind solo si `<html>` lleva la clase `etq`: papel claro, tinta, esquinas de 3 px, sin sombras, escala A–G bajo la cabecera, portada de cada página a la izquierda y bloques oscuros en tinta (también los verdes en línea de Profesionales e IRPF). Si la hoja no carga, la página queda como antes.
+- No cambia ningún texto, formulario, `<script>`, title, meta, canonical ni JSON-LD. Cada página solo gana la clase en `<html>` y una línea `<link>`.
+- `404.html` no se toca (lleva sus propios estilos y no cierra `</head>`).
+
+**Motivo.** Raúl quiere que sus webs se vean de la misma familia. De la previa (opción 1 «Familia», oscura como las hermanas, y opción 2 «Etiqueta») eligió la 2 con la letra de la 1: la oscura le parecía demasiado oscura y sigue sin querer copiar Aparejador (D30).
+
+**Alternativas descartadas.** *Opción 1 «Familia»* (portada oscura, verde de la A, logo en blanco): demasiado oscura; variantes sin su foto (clara con la escala grande, vídeo de fachada hecho con IA), probadas y no elegidas. Bocetos y capturas en la agencia: `12-INFORMES/2026-12-05_CERTIALMERIA_muestra-estilo/`.
+
+**Pendiente.** Las interiores siguen cargando Montserrat de Google Fonts aunque ya no se usa: quitar esas líneas en una edición aparte. Textos que chocan con la regla 2 («TODO incluido sin extras» en `/certificado-energetico/`), sin tocar aquí.
+
+**Cómo se revisará.** Junto a D30, el 2026-12-29: tasa de `generate_lead` y clics a WhatsApp de toda la web frente a los 30 días anteriores. Ojo: la portada cambió el 29-11 y otra vez hoy (solo la letra).
+
+---
+
 ## Plantilla para las próximas entradas
 
     ## AAAA-MM-DD · Dn · Título breve

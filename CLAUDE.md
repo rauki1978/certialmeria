@@ -86,9 +86,9 @@ No volver a copiar aquí las notas de la agencia: las dos copias se separaron y 
 
 ## Diseño
 
-- **Tipografía:** Montserrat (400, 500, 600, 700). Máximo `font-bold` (700), nunca 900.
-- **Colores en uso real:** verde `#43A047`, hover `#388E3C`, WhatsApp `#25d366`, texto `#1a1a1a`, fondo claro `#f6f7f8`.
-  ⚠️ `tailwind.config.js` sigue declarando el verde antiguo `#8BC34A`: divergencia conocida (H18).
+- **Desde el 2026-12-05 (D31), toda la web lleva la estética «Etiqueta»:** la portada con `css/estetica-b.css` (todo bajo `body.eb`) y las interiores con `css/etiqueta-interior.css` (todo bajo `html.etq`; cada página nueva necesita la clase `etq` en `<html>` y la línea `<link rel="stylesheet" href="/css/etiqueta-interior.css?v=…">`). Lo que sigue en esta sección describe las clases de Tailwind que hay debajo.
+- **Tipografía:** Sofia Sans (texto) y Sofia Sans Extra Condensed 800 (titulares y cifras), alojadas en `/fonts/`, la misma letra que las webs hermanas. Montserrat ya no se ve, aunque las interiores aún la cargan.
+- **Colores de la estética:** papel `#F6F5F0`, tinta `#16181A`, verde `#2E8B3A` (oscuro `#1F6B2A`), WhatsApp `#1FA855` y la escala A–G del logo (`#00A651` … `#E5231B`). En Tailwind siguen el verde `#43A047` y `#8BC34A` en `tailwind.config.js` (H18).
 - **Naranja `#E65100`:** sólo para distintivos pequeños. **Nunca en botones ni llamadas a la acción.**
 - **Tres estilos de botón, y sólo tres:** `.btn-primary` (verde WhatsApp), `.btn-secondary` (blanco con borde), `.btn-link`.
 - **Tarjetas:** `.card-unified`. **Secciones:** alternar fondo blanco y claro, sin bloques verdes.
