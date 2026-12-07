@@ -67,6 +67,7 @@ html.fam .eb .eb-barra{font-size:17px}
   html.fam .eb .eb-precio b{font-size:58px}
 }
 
+/* (D32, 2026-12-07: fuera las variantes «Luz» y «Fachada» de la previa) */
 /* ───────── Páginas interiores (Tailwind) ───────── */
 html.fam body:not(.eb){font-family:var(--cuerpo)!important;background:var(--cal)!important;color:var(--tinta)}
 html.fam body:not(.eb) *{border-radius:0!important}
@@ -109,43 +110,16 @@ html.fam body:not(.eb) .bg-gradient-primary h2{color:#fff}
 }
 html.fam .eb .eb-junta{padding-top:clamp(56px,7.5vw,104px)}
 
-/* ───────── Variante «Luz» (previa): sin foto, portada clara, logo en color ───────── */
-html.fam.luz body.eb #main-header{background:var(--cal)!important}
-html.fam.luz .eb .eb-logo img{filter:none}
-html.fam.luz .eb .eb-nav a{color:var(--tinta)}
-html.fam.luz .eb .eb-call{color:var(--tinta);border-color:var(--tinta)}
-html.fam.luz .eb .eb-burger{border-color:var(--tinta)}
-html.fam.luz .eb .eb-burger div{background:var(--tinta)}
-html.fam.luz .eb .eb-hero{background:var(--cal);color:var(--tinta);box-shadow:0 0 0 100vmax var(--cal)}
-html.fam.luz .eb .eb-hero h1{color:var(--tinta)}
-html.fam.luz .eb .eb-hero h1 em{color:var(--ac)}
-html.fam.luz .eb .eb-hero .eb-eyebrow,html.fam.luz .eb .eb-sub,html.fam.luz .eb .eb-precio span,html.fam.luz .eb .eb-precio b small,html.fam.luz .eb .eb-pruebas{color:var(--gris)}
-html.fam.luz .eb .eb-yo,html.fam.luz .eb .eb-precio b,html.fam.luz .eb .eb-precio span strong{color:var(--tinta)}
-html.fam.luz .eb .eb-precio{border-top-color:var(--tinta)}
-html.fam.luz .eb .eb-incluye{border-top-color:var(--raya)}
-html.fam.luz .eb .eb-hero .eb-btn:not(.wa){border-color:var(--tinta);color:var(--tinta);background:transparent}
-html.fam.luz .eb .eb-hero .eb-btn:not(.wa):hover{background:var(--tinta);color:#fff}
-html.fam.luz .eb .eb-pruebas .st{color:#B8860B}
-html.fam.luz .eb .eb-cajetin{border-top-color:var(--tinta)}
-html.fam.luz .eb .eb-cajetin div{border-color:var(--raya)}
-html.fam.luz .eb .eb-cajetin span{color:var(--gris)}
-html.fam.luz .eb .eb-cajetin strong{color:var(--tinta)}
-/* La escala A–G, grande, ocupa el sitio de la foto */
-html.fam.luz .eb .eb-carnet .foto,html.fam.luz .eb .eb-fotom{background:none!important;aspect-ratio:auto!important;height:auto!important;overflow:visible}
-html.fam.luz .eb .eb-carnet .foto picture,html.fam.luz .eb .eb-fotom picture{display:none}
-html.fam.luz .eb .eb-carnet .foto .eb-barras,html.fam.luz .eb .eb-fotom .eb-barras{position:static;width:100%;max-width:none;gap:8px;margin-bottom:22px}
-html.fam.luz .eb .eb-carnet .eb-barra{height:62px;font-size:44px;padding-left:20px;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,0 100%)}
-html.fam.luz .eb .eb-fotom{display:none!important}
-@media (max-width:900px){html.fam.luz .eb .eb-carnet .foto{display:block!important}html.fam.luz .eb .eb-carnet .eb-barra{height:34px;font-size:24px}}
-
-/* ───────── Variante «Fachada» (previa): vídeo de una fachada en lugar de la foto ───────── */
-html.fam .eb video.eb-video{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.86) contrast(1.04)}
-html.fam .eb .eb-carnet .foto video{object-position:50% 30%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 22%,#000 92%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 80%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 22%,#000 92%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 80%,transparent 100%);mask-composite:intersect}
-html.fam .eb .eb-fotom video{object-position:50% 38%;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
-html.fam .eb .eb-ia{position:absolute;right:10px;top:10px;z-index:2;background:#0b141ccc;color:#fff;font:600 12px var(--cuerpo);padding:3px 8px}
-@media (max-width:900px){html.fam:not(.luz) .eb .eb-carnet{background:transparent;border:0}}
-html.fam.luz .eb .eb-firma{display:none}
-html.fam.luz .eb .eb-carnet{background:transparent;border:0}
+@media (max-width:900px){html.fam .eb .eb-carnet{background:transparent;border:0}}
 
 /* Bloques verdes en línea (Profesionales, IRPF): noche */
 html.fam section[style*="#0f3d22"],html.fam section[style*="#14532d"],html.fam section[style*="#0f2e1c"]{background:var(--noche)!important}
+
+/* Ajustes al publicar (D32, 2026-12-07) */
+/* Icono de menú en blanco sobre la cabecera oscura */
+html.fam body:not(.eb) #mobile-menu-button div{background:#fff!important}
+/* Portadas con degradado verde (Vivienda): noche, como las demás */
+html.fam body:not(.eb) section[class*="from-primary"][class*="text-white"]{background:var(--noche)!important}
+/* Botón blanco «Llamar» de las portadas oscuras: blanco de verdad, texto en tinta */
+html.fam body:not(.eb) .hero-bg a[class*="bg-white"],html.fam body:not(.eb) section[class*="from-primary"] a.bg-white{background:#fff!important;border-color:#fff!important;color:var(--tinta)!important}
+html.fam body:not(.eb) .hero-bg a[class*="bg-white"] *,html.fam body:not(.eb) section[class*="from-primary"] a.bg-white *{color:var(--tinta)!important}

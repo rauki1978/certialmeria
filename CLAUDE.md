@@ -86,7 +86,8 @@ No volver a copiar aquí las notas de la agencia: las dos copias se separaron y 
 
 ## Diseño
 
-- **Tipografía:** Montserrat (400, 500, 600, 700). Máximo `font-bold` (700), nunca 900.
+- **Estilo de la familia (D31, 2026-12-07):** toda la web lleva `class="fam"` en `<html>` y `css/familia.css` (todo bajo `html.fam`): cabecera y portadas en noche `#0B141C`, logo en blanco, verde de la A `#00A651` (vivo `#2BD16F`), esquinas rectas, escala A–G bajo la cabecera. Es la misma familia que Aparejador, Licencias, Perito y Revisa360. Lo que sigue en esta sección es la base Tailwind que `familia.css` repinta.
+- **Tipografía:** Sofia Sans (cuerpo) y Sofia Sans Extra Condensed 800 (titulares), alojadas en `/fonts/`. Las interiores aún cargan Montserrat de Google sin usarla (pendiente de quitar).
 - **Colores en uso real:** verde `#43A047`, hover `#388E3C`, WhatsApp `#25d366`, texto `#1a1a1a`, fondo claro `#f6f7f8`.
   ⚠️ `tailwind.config.js` sigue declarando el verde antiguo `#8BC34A`: divergencia conocida (H18).
 - **Naranja `#E65100`:** sólo para distintivos pequeños. **Nunca en botones ni llamadas a la acción.**

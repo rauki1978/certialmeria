@@ -412,6 +412,24 @@ El criterio de fondo es el que ya estaba escrito en `js/lead-form.js`: **vale m�
 
 ---
 
+## 2026-12-07 · D31 · Toda la web con el estilo de la familia (opción 1 «Familia», oscura)
+
+**Decisión (Raúl: «Publica la 1»).**
+- Toda la web (portada y 76 interiores) toma el estilo común de Aparejador Almería, Licencias Almería, Perito y Revisa360: cabecera y portadas en noche `#0B141C`, logo en blanco, titulares en Sofia Sans Extra Condensed 800, cuerpo en Sofia Sans, esquinas rectas y un solo color vivo, el verde de la letra A (`#00A651`, vivo `#2BD16F`). La escala A–G se queda bajo la cabecera como seña propia. La portada conserva la foto de Raúl de D30.
+- Una sola hoja nueva, `css/familia.css`, todo bajo `html.fam`: si no carga, cada página se ve como antes. Cada página lleva la clase `fam` en `<html>` y el enlace a la hoja; el HTML, los textos, los formularios y la medición no cambian.
+- Letras alojadas en `/fonts/` (licencia OFL en `fonts/sofiasans-OFL.txt`); la portada deja de pedir Archivo e IBM Plex Mono a Google.
+- Ajustes al publicar: icono del menú móvil en blanco, portada verde de `/certificado-vivienda/` en noche y botón «Llamar» blanco en las portadas oscuras. Las páginas sin portada propia (blog, municipios, contacto) quedan con cabecera oscura y cuerpo claro, como los artículos de las webs hermanas.
+
+**Motivo.** Raúl quiere que sus webs se vean de la misma familia. Vio tres variantes de la opción 1 (oscura con su foto, clara sin foto y con vídeo de fachada) y la opción 2 (la «Etiqueta» clara de D30 con la letra Sofia); probó la 2 en toda la web y al final eligió la 1.
+
+**Alternativas descartadas.** *Opción 2, Etiqueta + Sofia* (rama `estilo/familia-2026-12-05`, sin publicar): menos parecida a las hermanas. *Variante clara sin foto y variante con vídeo de fachada generado con IA:* se pierde la foto real de Raúl.
+
+**Pendiente.** Las interiores siguen cargando Montserrat de Google aunque ya no la usan. `/certificado-energetico/` dice «TODO incluido sin extras», en contra de la regla de precios del repo.
+
+**Cómo se revisará.** El 2026-12-29: en GA4, `generate_lead` y clics a WhatsApp y teléfono de toda la web frente a los 30 días anteriores; y que no suba la tasa de rebote en móvil.
+
+---
+
 ## Plantilla para las próximas entradas
 
     ## AAAA-MM-DD · Dn · Título breve
