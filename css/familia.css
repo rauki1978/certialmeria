@@ -134,3 +134,29 @@ html.fam body:not(.eb) .hero-bg a[class*="bg-white"] *,html.fam body:not(.eb) se
   html.fam .eb .eb-precio b{font-size:clamp(48px,4.4vw,76px)}
   html.fam .eb .eb-carnet{align-self:center;width:100%;max-width:560px;justify-self:end}
 }
+
+/* 2026-12-14: portada en BLANCO (pedido de Raúl). Para volver a la oscura,
+   borrar este bloque. Cabecera y resto de secciones oscuras no cambian. */
+html.fam .eb .eb-hero{background:#fff;color:var(--tinta);box-shadow:0 0 0 100vmax #fff}
+html.fam .eb .eb-hero h1{color:var(--tinta)}
+html.fam .eb .eb-hero h1 em{color:var(--ac)}
+html.fam .eb .eb-hero .eb-eyebrow{color:var(--gris)}
+html.fam .eb .eb-hero .eb-sub{color:var(--gris)}
+html.fam .eb .eb-hero .eb-yo{color:var(--tinta)}
+html.fam .eb .eb-hero .eb-precio{border-top-color:var(--raya)}
+html.fam .eb .eb-hero .eb-precio b{color:var(--tinta)}
+html.fam .eb .eb-hero .eb-precio b small,html.fam .eb .eb-hero .eb-precio span{color:var(--gris)}
+html.fam .eb .eb-hero .eb-precio span strong{color:var(--tinta)}
+html.fam .eb .eb-hero .eb-btn.wa:hover{background:var(--tinta);border-color:var(--tinta);color:#fff}
+html.fam .eb .eb-hero .eb-btn:not(.wa){border-color:var(--tinta);color:var(--tinta);background:#fff}
+html.fam .eb .eb-hero .eb-btn:not(.wa):hover{background:var(--tinta);color:#fff}
+html.fam .eb .eb-hero .eb-pruebas{color:var(--gris)}
+html.fam .eb .eb-hero .eb-pruebas a{color:inherit}
+html.fam .eb .eb-hero .eb-pruebas .st{color:#E0A800}
+html.fam .eb .eb-hero .eb-incluye{border-top-color:var(--raya);color:var(--tinta)}
+html.fam .eb .eb-hero .eb-carnet .foto img,html.fam .eb .eb-hero .eb-fotom img{filter:none}
+html.fam .eb .eb-hero .eb-carnet{background:transparent}
+html.fam .eb .eb-hero .eb-cajetin{border-top-color:var(--raya)}
+html.fam .eb .eb-hero .eb-cajetin div{border-color:var(--raya)}
+html.fam .eb .eb-hero .eb-cajetin span{color:var(--gris)}
+html.fam .eb .eb-hero .eb-cajetin strong{color:var(--tinta)}
