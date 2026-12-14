@@ -175,3 +175,16 @@ html.fam .eb .eb-hero .eb-cajetin strong{color:var(--tinta)}
   html.fam .eb .eb-hero .eb-carnet .eb-barras{left:12%;bottom:12%;width:34%;max-width:250px}
   html.fam .eb .eb-hero .eb-cajetin{display:none}
 }
+
+/* 2026-12-14: cabecera BLANCA con el logo original en color (pedido de Raúl),
+   a juego con la portada blanca. Se mantiene la escala de colores debajo.
+   Para volver a la cabecera oscura, borrar este bloque. */
+html.fam body.eb #main-header,html.fam body:not(.eb) #main-header,html.fam body:not(.eb) #main-header>div{background:#fff!important}
+html.fam .eb .eb-logo img,html.fam body:not(.eb) #main-header img[alt="CertiAlmería"]{filter:none}
+html.fam .eb .eb-nav a{color:var(--tinta)}
+html.fam .eb .eb-call{color:var(--tinta);border-color:var(--tinta)}
+html.fam .eb .eb-call:hover{background:var(--tinta);color:#fff}
+html.fam .eb .eb-burger{border-color:var(--tinta)}
+html.fam .eb .eb-burger div{background:var(--tinta)}
+html.fam body:not(.eb) #main-header .text-neutral-600,html.fam body:not(.eb) #main-header .text-neutral-700,html.fam body:not(.eb) #main-header nav a{color:var(--tinta)!important}
+html.fam body:not(.eb) #main-header .text-primary{color:var(--ac)!important}
