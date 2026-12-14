@@ -123,3 +123,14 @@ html.fam body:not(.eb) section[class*="from-primary"][class*="text-white"]{backg
 /* Botón blanco «Llamar» de las portadas oscuras: blanco de verdad, texto en tinta */
 html.fam body:not(.eb) .hero-bg a[class*="bg-white"],html.fam body:not(.eb) section[class*="from-primary"] a.bg-white{background:#fff!important;border-color:#fff!important;color:var(--tinta)!important}
 html.fam body:not(.eb) .hero-bg a[class*="bg-white"] *,html.fam body:not(.eb) section[class*="from-primary"] a.bg-white *{color:var(--tinta)!important}
+
+/* 2026-12-14: hero de escritorio que cabe en una pantalla. El título a 148 px
+   hacía 4 líneas gigantes (hero de 1 200 px en 1920×1080, botones bajo el
+   pliegue) y la foto quedaba abajo a la derecha con un hueco negro encima. */
+@media (min-width:901px){
+  html.fam .eb .eb-hero{align-items:center;padding-block:clamp(28px,3.2vw,56px)}
+  html.fam .eb .eb-hero h1{font-size:clamp(52px,5.4vw,100px);line-height:.88}
+  html.fam .eb .eb-hero .eb-sub{margin-top:14px}
+  html.fam .eb .eb-precio b{font-size:clamp(48px,4.4vw,76px)}
+  html.fam .eb .eb-carnet{align-self:center;width:100%;max-width:560px;justify-self:end}
+}
