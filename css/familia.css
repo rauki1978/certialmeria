@@ -195,3 +195,21 @@ html.fam body:not(.eb) #main-header .text-primary{color:var(--ac)!important}
   html.fam .eb .eb-hero .eb-carnet .foto img{object-position:45% 40%}
   html.fam .eb .eb-hero .eb-carnet .eb-barras{left:16%;bottom:10%}
 }
+
+/* 2026-12-14: portadas de las páginas interiores en BLANCO (pedido de Raúl),
+   como la de inicio. Para volver a las oscuras, borrar este bloque. */
+html.fam body:not(.eb) .hero-bg{background:#fff!important;color:var(--tinta)!important;border-bottom:1px solid var(--raya)}
+html.fam body:not(.eb) .hero-bg h1,html.fam body:not(.eb) .hero-bg h2,html.fam body:not(.eb) .hero-bg h3,html.fam body:not(.eb) .hero-bg span,html.fam body:not(.eb) .hero-bg li,html.fam body:not(.eb) .hero-bg strong,html.fam body:not(.eb) .hero-bg div{color:var(--tinta)!important}
+html.fam body:not(.eb) .hero-bg p{color:var(--gris)!important}
+html.fam body:not(.eb) .hero-bg .text-primary,html.fam body:not(.eb) .hero-bg [class*="text-green"],html.fam body:not(.eb) .hero-bg [class*="text-emerald"],html.fam body:not(.eb) .hero-bg h1 em{color:var(--ac)!important}
+html.fam body:not(.eb) .hero-bg [class*="bg-white"]{border-color:var(--raya)!important}
+html.fam body:not(.eb) .hero-bg [class*="bg-white"] *{color:var(--tinta)!important}
+html.fam body:not(.eb) .hero-bg [class*="bg-white"] .text-2xl{color:var(--ac)!important}
+html.fam body:not(.eb) .hero-bg [class*="bg-white"] p,html.fam body:not(.eb) .hero-bg [class*="bg-white"] .text-sm{color:var(--gris)!important}
+html.fam body:not(.eb) .hero-bg a[class*="bg-white"]{background:#fff!important;border:1px solid var(--tinta)!important;color:var(--tinta)!important}
+html.fam body:not(.eb) .hero-bg a[class*="bg-white"]:hover{background:var(--tinta)!important}
+html.fam body:not(.eb) .hero-bg a[class*="bg-white"]:hover *{color:#fff!important}
+html.fam body:not(.eb) .hero-bg a:not([class*="bg-"]){color:var(--ac-osc)!important}
+html.fam body:not(.eb) section.hero-bg[class*="from-primary"]{background:#fff!important}
+html.fam body:not(.eb) section.hero-bg[class*="from-primary"] a.bg-white{border:1px solid var(--tinta)!important}
+html.fam body:not(.eb) .hero-bg svg,html.fam body:not(.eb) .hero-bg i{color:var(--tinta)!important}
