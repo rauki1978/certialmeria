@@ -160,3 +160,18 @@ html.fam .eb .eb-hero .eb-cajetin{border-top-color:var(--raya)}
 html.fam .eb .eb-hero .eb-cajetin div{border-color:var(--raya)}
 html.fam .eb .eb-hero .eb-cajetin span{color:var(--gris)}
 html.fam .eb .eb-hero .eb-cajetin strong{color:var(--tinta)}
+
+/* 2026-12-14: foto del hero a sangre (escritorio). Ocupa toda la altura,
+   llega al borde derecho de la pantalla y por la izquierda se funde con el
+   fondo (vale para fondo blanco u oscuro: es una máscara, no un color). */
+@media (min-width:901px){
+  html.fam .eb .eb-hero{position:relative;min-height:min(820px,calc(100svh - 80px))}
+  html.fam .eb .eb-hero > div:first-child{position:relative;z-index:1}
+  html.fam .eb .eb-hero .eb-carnet{position:absolute;top:0;bottom:0;left:50%;right:calc((100% - 100vw) / 2 + 8px);max-width:none;width:auto;margin:0;justify-self:stretch;align-self:stretch}
+  html.fam .eb .eb-hero .eb-carnet .foto{position:absolute;inset:0;aspect-ratio:auto;height:100%}
+  html.fam .eb .eb-hero .eb-carnet .foto img{width:100%;height:100%;object-fit:cover;object-position:62% 22%;
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%),linear-gradient(to bottom,#000 80%,transparent 100%);
+    -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 30%),linear-gradient(to bottom,#000 80%,transparent 100%);mask-composite:intersect}
+  html.fam .eb .eb-hero .eb-carnet .eb-barras{left:12%;bottom:12%;width:34%;max-width:250px}
+  html.fam .eb .eb-hero .eb-cajetin{display:none}
+}
