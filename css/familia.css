@@ -212,4 +212,5 @@ html.fam body:not(.eb) .hero-bg a[class*="bg-white"]:hover *{color:#fff!importan
 html.fam body:not(.eb) .hero-bg a:not([class*="bg-"]){color:var(--ac-osc)!important}
 html.fam body:not(.eb) section.hero-bg[class*="from-primary"]{background:#fff!important}
 html.fam body:not(.eb) section.hero-bg[class*="from-primary"] a.bg-white{border:1px solid var(--tinta)!important}
-html.fam body:not(.eb) .hero-bg svg,html.fam body:not(.eb) .hero-bg i{color:var(--tinta)!important}
+html.fam body:not(.eb) .hero-bg a svg{color:var(--tinta)!important}
+html.fam body:not(.eb) .hero-bg svg[class*="text-green"]{color:var(--ac)!important}
